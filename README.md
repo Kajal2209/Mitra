@@ -42,7 +42,7 @@ With it running, `npm test` checks accounts, workspaces, libraries, company acce
 
 It uses Cloudflare Workers and D1 on the free plan. From your computer: `npm run db:live`, then `npm run build`, then `npx wrangler deploy --config dist/server/wrangler.json`.
 
-The address is set twice in `wrangler.jsonc`: in `routes` and in `BETTER_AUTH_URL`. After changing it, everyone signs in again and reconnects Claude.
+The address is set in `wrangler.jsonc` (`routes` and `BETTER_AUTH_URL`) and in `next.config.ts` (`redirects`). After changing it, everyone signs in again and reconnects Claude.
 
 Every push to `main` is published by Cloudflare (Workers & Pages, mitra, Settings, Builds) with:
 

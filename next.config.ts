@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Cloudflare also answers plain http, where a password could be read on the way.
+  redirects: async () => [
+    {
+      source: "/:path*",
+      has: [{ type: "host", value: "mitra.kajalpaliwal.in" }, { type: "header", key: "x-forwarded-proto", value: "http" }],
+      destination: "https://mitra.kajalpaliwal.in/:path*",
+      permanent: true,
+    },
+  ],
   headers: async () => [
     {
       source: "/:path*",
