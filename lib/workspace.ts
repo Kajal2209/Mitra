@@ -87,10 +87,12 @@ export async function removeMember(person: Person, memberId: unknown) {
   const { organizationId } = await adminOf(person);
   const gone = "(select userId from member where id = ?1 and organizationId = ?2 and role = 'member')";
   const run = (text: string) => env.DB.prepare(text).bind(String(memberId), organizationId);
-  // Their Claude is disconnected too, so it can't follow them into another workspace without being approved again.
+  // Their apps are disconnected too, so they can't follow them into another workspace without being approved again.
   const result = (await env.DB.batch([
     run(`delete from oauthConsent where userId = ${gone}`),
     run(`delete from oauthRefreshToken where userId = ${gone}`),
+    run(`delete from slack_link where userId = ${gone}`),
+    run(`delete from slack_code where userId = ${gone}`),
     run(`delete from reset_code where kind = 'admin' and userId = ${gone}`),
     run("delete from member where id = ?1 and organizationId = ?2 and role = 'member'"),
   ])).at(-1)!;

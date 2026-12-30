@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import Shell from "@/components/Shell";
+import { APPS } from "@/lib/apps";
 import { activityPage, type Event } from "@/lib/questions";
 import { currentPerson, isAdmin, membershipOf } from "@/lib/workspace";
 
@@ -34,10 +35,10 @@ export default async function Activity({ searchParams }: { searchParams: Promise
   return (
     <Shell person={person} place={membership ? `Admin, ${membership.workspace}` : "Personal library"} admin={!personal} here="/activity">
       <h1>Activity</h1>
-      <p>{personal ? "What you and your Claude have opened." : "Who opened which documents, on Mitra or through Claude."} Search words aren&apos;t kept.</p>
+      <p>{personal ? "What you and your connected apps have opened." : "Who opened which documents, on Mitra or through a connected app."} Search words aren&apos;t kept.</p>
       {!events.length && <p className="empty">{before ? "Nothing older." : "Nothing yet."}</p>}
       <ul className="list">{events.map((e) => (
-        <li key={e.id}><span><b>{what(e)}</b><small>{e.name ?? "A deleted account"}, {time(e.createdAt)}</small></span><span className="role">{e.via === "claude" ? "Claude" : "Mitra"}</span></li>
+        <li key={e.id}><span><b>{what(e)}</b><small>{e.name ?? "A deleted account"}, {time(e.createdAt)}</small></span><span className="role">{APPS[e.via]}</span></li>
       ))}</ul>
       <p className="inline">{before > 0 && <a href="/activity">Newest</a>}{older && <a href={`/activity?before=${older}`}>Older</a>}</p>
     </Shell>

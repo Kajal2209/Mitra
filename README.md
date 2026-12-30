@@ -11,14 +11,14 @@ The full plan is in `docs/mitra-plan.html`.
 - Landing page
 - Personal, company and employee accounts with email and password
 - Personal library: upload PDF, Word, text and image files, tag them, search the text inside, open, edit and delete
-- Claude connection: people add `/mcp` to their own Claude, approve it, and Claude can list, search and read their documents
+- Claude and ChatGPT: people add `/mcp` to their own account, approve it, and it can list, search and read their documents
 - Workspaces: employees ask to join with a code, and an admin approves, declines or removes them
 - Company documents: admins upload and decide who can open what, by tag or by name. "See as" shows what one employee sees
 - Questions: employees can ask their admin, from Mitra or Claude. Activity: admins see who opened what
 
 - Forgotten passwords: a one-time recovery code each person saves, or a one-hour code an admin makes for an employee. Mitra sends no email
 
-Not built yet: ChatGPT and Slack.
+- Connections page: connect and disconnect Claude, ChatGPT and Slack, and see what each has read
 
 ## Run it on your computer
 
@@ -36,7 +36,7 @@ Needs Node.js 22.19 or newer.
 
 While changing the code, use `npm run dev` instead of step 4. It has the same address.
 
-With it running, `npm test` checks accounts, workspaces, libraries, company access, questions and the Claude connection. The Claude tests need the internet.
+With it running, `npm test` checks accounts, workspaces, libraries, company access, questions, password reset, Claude, ChatGPT and Slack. The Claude tests need the internet, and the Slack ones need `SLACK_SIGNING_SECRET=test-signing-secret` in `.dev.vars`.
 
 ## Put it online
 
@@ -54,11 +54,24 @@ Run `npm run db:live` yourself before pushing a new file in `migrations/`. `BETT
 
 ## Claude connection
 
-Better Auth handles the approval (OAuth). Only apps whose details are published at claude.ai or claude.com can ask. The approval page appears every time, documents are read-only, and disconnecting takes effect on Claude's next request. Claude can make 60 requests a minute per person.
+Better Auth handles the approval (OAuth). Only Claude (details published at claude.ai or claude.com) and ChatGPT can ask. The approval page appears every time, documents are read-only, and disconnecting takes effect on Claude's next request. Claude can make 60 requests a minute per person.
 
 An employee's Claude can also send a question to their admin. It is told to ask the person first, but Mitra can't check that it did.
 
 Claude can't reach a copy running on your computer, so test with a real Claude account on the live site.
+
+ChatGPT uses the same address. OpenAI lists custom connections for Business, Enterprise and Edu plans. `chatgpt.com` refuses requests from Cloudflare Workers, so each build saves a copy of ChatGPT's public details and keys in `lib/chatgpt.json`. If ChatGPT stops connecting, publish again to refresh them.
+
+## Slack
+
+`/mitra dental cover` finds those words in the person's own documents, `/mitra list` shows their newest ones, and `/mitra ask ...` sends an employee's question to their admin. It uses no AI, and only the person who typed sees the answer. To switch it on:
+
+1. At https://api.slack.com/apps choose Create New App, From a manifest, pick your Slack workspace, and paste `slack/manifest.json`.
+2. Choose Install to Workspace.
+3. Under Basic Information, copy the Signing Secret. Run `npx wrangler secret put SLACK_SIGNING_SECRET --name mitra` and paste it when asked. Never put it in this repository.
+4. Each person opens Connections in Mitra, makes a Slack code, and types it in Slack.
+
+This works in the one Slack workspace that created the app. Offering it to others needs Slack's sign-in flow, which isn't built.
 
 ## Who can open a company document
 
@@ -84,6 +97,6 @@ Limits are in `lib/limits.ts`: 10 MB per file and 50 MB or 500 files per library
 - `components/` forms and page layout
 - `lib/auth-options.ts` sign-in rules, `lib/workspace.ts` workspace rules, `lib/documents.ts` library rules, `lib/access.ts` who can open what, `lib/questions.ts` questions and activity
 - `lib/read-file.ts` reads text out of uploads
-- `lib/claude.ts` what Claude can do, `app/mcp/` the address it calls, `app/connect/` the approval page
+- `lib/claude.ts` what Claude and ChatGPT can do, `lib/slack.ts` the Slack command, `app/mcp/` the address it calls, `app/connect/` the approval page
 - `migrations/` the database tables
 - `sample_data/` made-up documents for testing uploads

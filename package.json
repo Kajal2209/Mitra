@@ -36,8 +36,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "node scripts/copy-readers.mjs && vite build",
-    "start": "wrangler dev --config dist/server/wrangler.json --port 3000 --persist-to .wrangler/state",
+    "build": "node scripts/copy-readers.mjs && node scripts/copy-chatgpt.mjs && vite build",
+    "start": "wrangler dev --config dist/server/wrangler.json --port 3000 --local-upstream localhost:3000 --upstream-protocol http --persist-to .wrangler/state",
     "deploy": "vinext-cloudflare deploy --config dist/server/wrangler.json",
     "db:auth-sql": "node scripts/build-auth-migration.ts",
     "db:local": "wrangler d1 migrations apply mitra --local",

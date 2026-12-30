@@ -44,10 +44,10 @@ test("a connected Claude can search, list and read only that person's documents"
   assert.equal(none.text, madeUp.text);
   assert.ok((await use(token, "search_documents", { query: "?!" })).failed);
 
-  // The dashboard shows what Claude saw through searching, and only the owner's documents.
-  const shown = (await maya.send("/documents")).text;
-  assert.match(shown, /What Claude has read[\s\S]*?Health policy\.pdf<small>/);
-  assert.doesNotMatch(shown.match(/What Claude has read[\s\S]*?<\/details>/)[0], /Holiday|Salary/);
+  // The Connections page shows what Claude saw through searching, and only the owner's documents.
+  const shown = (await maya.send("/connections")).text;
+  assert.match(shown, /What your apps have read[\s\S]*?Health policy\.pdf<\/b>/);
+  assert.doesNotMatch(shown.match(/What your apps have read[\s\S]*?<\/ul>/)[0], /Holiday|Salary/);
 
   const list = await use(token, "list_documents");
   assert.match(list.text, /Tags: Health \(1\), Trips \(1\)/);

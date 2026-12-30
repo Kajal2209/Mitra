@@ -3,21 +3,28 @@ import type { BetterAuthOptions } from "better-auth";
 import { cimd } from "@better-auth/cimd";
 import { mcp } from "@better-auth/mcp";
 import { jwt } from "better-auth/plugins/jwt";
+import chatgpt from "./chatgpt.json" with { type: "json" };
 import { organization } from "better-auth/plugins/organization";
 
 export const ACCOUNT_TYPES = ["personal", "company", "employee"] as const;
 export type AccountType = (typeof ACCOUNT_TYPES)[number];
 
-/** What Claude may ask for. Reading is the only permission there is. */
+/** What an app may ask for. Reading is the only permission there is. */
 export const READ = "documents:read";
 export const mcpAddress = (site: string) => `${site}/mcp`;
 
-// Claude says who it is with a web address that Mitra reads. Only Anthropic's own
-// addresses are read, so no other app can ask people to connect.
+// An app says who it is with a web address that Mitra reads. Only Anthropic's addresses and
+// ChatGPT's two exact ones are accepted, so no other app can ask people to connect.
+export const CHATGPT = "https://chatgpt.com/oauth/client.json";
+const CHATGPT_KEYS = "https://chatgpt.com/oauth/jwks.json"; // proves a request for a token came from ChatGPT
 const isClaude = (address: string) => ["https://claude.ai", "https://claude.com"].includes(new URL(address).origin);
-async function readClaudeDetails(input: RequestInfo | URL, init?: RequestInit) {
+const mayConnect = (address: string) => address === CHATGPT || isClaude(address);
+async function readAppDetails(input: RequestInfo | URL, init?: RequestInit) {
   const request = new Request(input, init);
-  if (!isClaude(request.url)) throw new TypeError("Only Claude can connect.");
+  // ChatGPT's come from a copy saved by scripts/copy-chatgpt.mjs, which says why.
+  if (request.url === CHATGPT) return Response.json(chatgpt.client);
+  if (request.url === CHATGPT_KEYS) return Response.json(chatgpt.jwks);
+  if (!isClaude(request.url)) throw new TypeError("This app can't connect.");
   return fetch(request, { redirect: "manual" });
 }
 
@@ -61,9 +68,9 @@ export const authOptions = (site: string) => ({
       consentPage: "/connect",
       resource: mcpAddress(site),
       scopes: [READ, "offline_access"],
-      // Everyone's Claude calls from the same few addresses, so they share this limit.
+      // Everyone's Claude or ChatGPT calls from the same few addresses, so they share this limit.
       rateLimit: { token: { window: 60, max: 600 } },
     }),
-    cimd({ fetchClientMetadataResource: readClaudeDetails, metadataProfile: "mcp-2026-07-28", isMetadataDocumentUrlAllowed: isClaude }),
+    cimd({ fetchClientMetadataResource: readAppDetails, metadataProfile: "mcp-2026-07-28", isMetadataDocumentUrlAllowed: mayConnect }),
   ],
 }) satisfies BetterAuthOptions;

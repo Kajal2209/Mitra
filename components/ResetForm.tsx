@@ -27,7 +27,7 @@ export default function ResetForm() {
       <label>New password<input name="password" type="password" autoComplete="new-password" required minLength={10} maxLength={128} /><small>At least 10 characters.</small></label>
       {error && <p className="error" role="alert">{error}</p>}
       <button className="go" disabled={busy}>{busy ? "One moment…" : "Set new password"}</button>
-      <p className="hint">This signs out every device and disconnects Claude, so you&apos;ll need to connect Claude again. Mitra can&apos;t open an account without a code.</p>
+      <p className="hint">This signs out every device and disconnects your apps, such as Claude, so you&apos;ll need to connect them again. Mitra can&apos;t open an account without a code.</p>
       <p><a href="/sign-in">Back to sign in</a></p>
     </form>
   );
