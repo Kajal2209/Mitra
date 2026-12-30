@@ -1,6 +1,6 @@
 import { env } from "cloudflare:workers";
 import { headers } from "next/headers";
-import { auth } from "./auth";
+import { getAuth } from "./auth";
 import type { AccountType } from "./auth-options";
 
 /** A message that is safe to show to the person. */
@@ -15,7 +15,7 @@ const id = () => crypto.randomUUID();
 export const isAdmin = (m: Membership | null): m is Membership & { role: "owner" | "admin" } => m !== null && m.role !== "member";
 
 export async function currentPerson(from?: Headers): Promise<Person | null> {
-  const session = await auth.api.getSession({ headers: from ?? (await headers()) });
+  const session = await (await getAuth()).api.getSession({ headers: from ?? (await headers()) });
   return (session?.user as Person | undefined) ?? null;
 }
 

@@ -1,6 +1,6 @@
 import { env } from "cloudflare:workers";
 import { sql } from "./access";
-import { auth } from "./auth";
+import { getAuth } from "./auth";
 import { adminOf, newCode, type Person, Refused } from "./workspace";
 
 // Mitra sends no email, so a forgotten password is replaced with a code: one the person
@@ -30,7 +30,7 @@ export async function makeCode(person: Person, password: unknown) {
   await slow(`recovery|${person.id}`, 5);
   const account = await sql("select password from account where userId = ? and providerId = 'credential'", person.id).first<{ password: string }>();
   // Asked again, so someone at an unlocked computer can't make themselves a way back in.
-  const { password: check } = await auth.$context;
+  const { password: check } = await (await getAuth()).$context;
   if (!account || typeof password !== "string" || password.length > 128 || !(await check.verify({ hash: account.password, password }))) throw new Refused("That password isn't right.");
   const code = newCode(4);
   await sql("insert or replace into reset_code (userId, kind, hash, createdAt) values (?, 'own', ?, ?)", person.id, await fingerprint(code), now()).run();
@@ -62,7 +62,7 @@ export async function resetPassword(input: Record<string, unknown>, address: str
     "select r.userId from reset_code r join user u on u.id = r.userId where u.email = ? and r.hash = ? and (r.expiresAt is null or r.expiresAt > ?)",
     String(email ?? "").trim().toLowerCase(), hash, now()).first<{ userId: string }>();
   if (!found) throw new Refused("That email and code don't match, or the code has run out.");
-  const stored = await (await auth.$context).password.hash(password);
+  const stored = await (await (await getAuth()).$context).password.hash(password);
   // Every step needs the code to still be there, and the last one removes it, so it works once.
   const user = "(select userId from reset_code where userId = ?1 and hash = ?2)";
   const run = (text: string, ...more: unknown[]) => sql(text, found.userId, hash, ...more);

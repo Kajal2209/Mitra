@@ -1,4 +1,4 @@
-import { auth } from "@/lib/auth";
+import { getAuth } from "@/lib/auth";
 
 // Better Auth describes here how Claude should sign people in.
-export const GET = (request: Request) => auth.handler(request);
+export const GET = async (request: Request) => (await getAuth()).handler(request);

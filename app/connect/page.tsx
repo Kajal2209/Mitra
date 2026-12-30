@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import ActionForm from "@/components/ActionForm";
 import Approve from "@/components/Approve";
 import Welcome from "@/components/Welcome";
-import { auth } from "@/lib/auth";
+import { getAuth } from "@/lib/auth";
 import { currentPerson, isAdmin, membershipOf } from "@/lib/workspace";
 import { signedQuery } from "@/lib/signed-query";
 
@@ -13,7 +13,7 @@ export const metadata = { title: "Connect Claude | Mitra" };
 
 export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[]>> }) {
   const query = signedQuery(await searchParams);
-  if (!query || !(await verifyOAuthQueryParams(query, (await auth.$context).secret))) {
+  if (!query || !(await verifyOAuthQueryParams(query, (await (await getAuth()).$context).secret))) {
     return <Welcome><h1>This link doesn&apos;t work</h1><p>It may have expired. Go back to Claude and connect Mitra again. If it keeps happening, remove Mitra from Claude&apos;s connectors and add it once more.</p><p><a href="/documents">Go to your documents</a></p></Welcome>;
   }
   const person = await currentPerson();
