@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { Dusk, Hillside } from "@/components/Scenery";
 import SmoothScroll from "@/components/SmoothScroll";
 import { currentPerson } from "@/lib/workspace";
 import "./landing.css";
@@ -21,15 +22,17 @@ export default async function Landing() {
   return (
     <div className="land">
       <SmoothScroll />
-      <header>
+      <nav aria-label="Main">
+        <a className="mark" href="#top"><svg viewBox="0 0 32 26" aria-hidden="true"><path fill="#ffc2a8" d="M0 26V4Q0 0 4 0H11Q14 0 15 3T19 6H28Q32 6 32 10V26Z" /><path fill="#ffe08a" d="M0 14Q0 11 3 11H29Q32 11 32 14V22Q32 26 28 26H4Q0 26 0 22Z" /></svg>Mitra</a>
+        <a href="#how">How it works</a>
+        <a href="#teams">For companies</a>
+        <a href="#privacy">Privacy</a>
+        <a href="/sign-in">Sign in</a>
+        <a className="begin" href="/sign-up">Create account</a>
+      </nav>
+      <header id="top">
+        <Dusk />
         <div className="wrap">
-          <nav aria-label="Main">
-            <b>Mitra</b>
-            <a href="#how">How it works</a>
-            <a href="#teams">For companies</a>
-            <a href="#privacy">Privacy</a>
-            <a className="outline" href="/sign-in">Sign in</a>
-          </nav>
           <div className="hero">
             <div className="pitch">
               <h1>Ask your documents anything, in your own Claude</h1>
@@ -84,7 +87,13 @@ export default async function Landing() {
         </div></section>
         <section className="last"><div className="wrap"><h2>Start with the document you're always looking for</h2><a className="cta" href="/sign-up">Create a free account</a></div></section>
       </main>
-      <footer><div className="wrap"><b>Mitra</b><span>Mitra works with Claude but isn't made by Anthropic.</span><a href="/sign-in">Sign in</a></div></footer>
+      <footer>
+        <div className="wrap">
+          <nav aria-label="Footer"><a href="#how">How it works</a><a href="#teams">For companies</a><a href="#privacy">Privacy</a><a href="/sign-up">Create account</a><a href="/sign-in">Sign in</a></nav>
+          <p>Mitra means friend. It works with Claude, ChatGPT and Slack, but isn&apos;t made by any of them.</p>
+        </div>
+        <Hillside />
+      </footer>
     </div>
   );
 }
