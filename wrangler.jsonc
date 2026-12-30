@@ -14,8 +14,12 @@
       "!/*/_next/static/*"
     ]
   },
+  // Sign-in only works on the address in BETTER_AUTH_URL, so this is the only one.
+  "routes": [{ "pattern": "mitra.kajalpaliwal.in", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
   "vars": {
-    "BETTER_AUTH_URL": "https://mitra.paliwalkajal2209.workers.dev"
+    "BETTER_AUTH_URL": "https://mitra.kajalpaliwal.in"
   },
   "observability": {
     "enabled": true

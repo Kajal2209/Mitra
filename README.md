@@ -2,6 +2,8 @@
 
 A private document library that people connect to their own Claude. Mitra runs no AI: it stores, sorts and searches documents, and decides who may see what.
 
+Live at https://mitra.kajalpaliwal.in
+
 The full plan is in `docs/mitra-plan.html`.
 
 ## Working now
@@ -40,7 +42,9 @@ With it running, `npm test` checks accounts, workspaces, libraries, company acce
 
 It uses Cloudflare Workers and D1 on the free plan. From your computer: `npm run db:live`, then `npm run build`, then `npx wrangler deploy --config dist/server/wrangler.json`.
 
-To publish on every push, connect this repository in Cloudflare (Workers & Pages, mitra, Settings, Builds) with:
+The address is set twice in `wrangler.jsonc`: in `routes` and in `BETTER_AUTH_URL`. After changing it, everyone signs in again and reconnects Claude.
+
+Every push to `main` is published by Cloudflare (Workers & Pages, mitra, Settings, Builds) with:
 
 - Branch: `main`
 - Build command: `npm run build`
