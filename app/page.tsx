@@ -81,7 +81,7 @@ export default async function Landing() {
         <section id="privacy"><div className="wrap">
           <h2>Private, and plain about the limits</h2>
           <div className="split top">
-            <div><h3>What Mitra does</h3><ul><li>Keeps your files private. There are no public links.</li><li>Checks who you are every time you, or your Claude, open something.</li><li>Runs no AI of its own on your documents.</li><li>Shows you what Claude has read.</li></ul></div>
+            <div><h3>What Mitra does</h3><ul><li>Keeps your files private. There are no public links.</li><li>Checks who you are every time you, or your Claude, open something.</li><li>Runs no AI on your documents, unless you or your admin turn on short answers in Slack.</li><li>Shows you what Claude has read.</li></ul></div>
             <div><h3>What you should know</h3><ul><li>What Claude reads becomes part of your Claude conversation. Mitra can't take it back.</li><li>Files aren't end-to-end encrypted, so whoever runs Mitra could technically reach them.</li><li>In a workspace, admins can open every document there. They can't open personal libraries.</li></ul></div>
           </div>
         </div></section>

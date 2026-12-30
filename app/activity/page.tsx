@@ -16,6 +16,9 @@ function what({ action, title }: Event) {
     case "quoted": return `Read parts of ${document}`;
     case "read": return title ? `Read ${title}` : "Asked for a document that isn't available";
     case "searched": return "Searched documents";
+    case "answered": return "Got a short answer, written by AI";
+    case "answers-on": return "Turned on short answers in Slack";
+    case "answers-off": return "Turned off short answers in Slack";
     case "listed": return "Listed documents";
     case "asked": return "Sent a question to the admin";
     case "replied": return "Replied to a question";
