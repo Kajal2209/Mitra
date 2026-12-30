@@ -8,13 +8,13 @@ import { adminOf, newCode, type Person, Refused } from "./workspace";
 const HOUR = 3_600_000;
 const now = () => new Date().toISOString();
 
-async function fingerprint(code: unknown) {
+export async function fingerprint(code: unknown) {
   const letters = typeof code === "string" ? code.slice(0, 100).toUpperCase().replace(/[^A-Z0-9]/g, "") : "";
   return [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(letters)))].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 /** Allows a few tries a minute, counted in Better Auth's own table. */
-async function slow(key: string, most: number) {
+export async function slow(key: string, most: number) {
   const time = Date.now();
   const row = await sql(
     `insert into rateLimit (id, key, count, lastRequest) values (?1, ?2, 1, ?3) on conflict (key) do update set
@@ -52,7 +52,7 @@ export async function makeEmployeeCode(person: Person, memberId: unknown) {
   return { code };
 }
 
-/** Uses a code to set a new password. Everyone signed in to the account, and its Claude, is signed out. */
+/** Uses a code to set a new password. Every device and connected app is signed out. */
 export async function resetPassword(input: Record<string, unknown>, address: string) {
   await slow(`reset|${address}`, 10);
   const { email, code, password } = input;
@@ -68,7 +68,7 @@ export async function resetPassword(input: Record<string, unknown>, address: str
   const run = (text: string, ...more: unknown[]) => sql(text, found.userId, hash, ...more);
   const [changed] = await env.DB.batch([
     run(`update account set password = ?3, updatedAt = ?4 where providerId = 'credential' and userId = ${user}`, stored, now()),
-    ...["session", "oauthConsent", "oauthRefreshToken", "oauthAccessToken"].map((table) => run(`delete from ${table} where userId = ${user}`)),
+    ...["session", "oauthConsent", "oauthRefreshToken", "oauthAccessToken", "slack_link", "slack_code"].map((table) => run(`delete from ${table} where userId = ${user}`)),
     run(
       `insert into activity (libraryId, userId, action, via, createdAt) select l.id, ?1, 'reset', 'website', ?3 from library l
        where (l.ownerUserId = ?1 or l.organizationId = (select organizationId from member where userId = ?1)) and ${user} is not null`, now()),

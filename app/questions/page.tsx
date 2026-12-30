@@ -27,7 +27,7 @@ export default async function Questions() {
   return (
     <Shell person={person} place={admin ? `Admin, ${membership.workspace}` : membership.workspace} admin={admin} here="/questions">
       <h1>Questions</h1>
-      <p>{admin ? "Employees can send you a question when their documents don't answer it, here or from their Claude." : `Ask the ${membership.workspace} admin when your documents don't have the answer. Only you and the admins see it.`}</p>
+      <p>{admin ? "Employees can send you a question when their documents don't answer it, here or from an app they connected." : `Ask the ${membership.workspace} admin when your documents don't have the answer. Only you and the admins see it.`}</p>
       {!admin && <QuestionForm send={{ action: "ask" }} label="Your question" max={MAX_QUESTION} button="Send question" />}
       <h2>Waiting for a reply</h2>
       {waiting.length ? <ul className="docs">{waiting.map(item)}</ul> : <p className="empty">No questions are waiting.</p>}

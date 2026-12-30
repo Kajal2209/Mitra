@@ -9,12 +9,12 @@ import { currentPerson, isAdmin, membershipOf } from "@/lib/workspace";
 import { signedQuery } from "@/lib/signed-query";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Connect Claude | Mitra" };
+export const metadata = { title: "Connect an app | Mitra" };
 
 export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[]>> }) {
   const query = signedQuery(await searchParams);
   if (!query || !(await verifyOAuthQueryParams(query, (await (await getAuth()).$context).secret))) {
-    return <Welcome><h1>This link doesn&apos;t work</h1><p>It may have expired. Go back to Claude and connect Mitra again. If it keeps happening, remove Mitra from Claude&apos;s connectors and add it once more.</p><p><a href="/documents">Go to your documents</a></p></Welcome>;
+    return <Welcome><h1>This link doesn&apos;t work</h1><p>It may have expired. Go back to the app and connect Mitra again. If it keeps happening, remove Mitra from the app and add it once more.</p><p><a href="/documents">Go to your documents</a></p></Welcome>;
   }
   const person = await currentPerson();
   if (!person) redirect(`/sign-in?${query}`);
@@ -35,7 +35,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
         <div><h2>{name} can</h2><ul><li>See tags, and documents&apos; names and notes</li><li>Search and read the text in {which}</li>{membership && !isAdmin(membership) && <li>Send a question to your admin, after you say yes</li>}</ul></div>
         <div><h2>{name} can&apos;t</h2><ul><li>Add, change, delete or share documents</li><li>See your password</li></ul></div>
       </div>
-      <p>What {name} reads becomes part of that Claude conversation. Only continue if you just started this from your own Claude. {membership && !isAdmin(membership) && `Your admin can see which documents ${name} reads. `}You can disconnect at any time in Mitra.</p>
+      <p>What {name} reads becomes part of that {name} conversation. Only continue if you just started this from your own {name} account. {membership && !isAdmin(membership) && `Your admin can see which documents ${name} reads. `}You can disconnect at any time in Mitra.</p>
       <Approve query={query} name={name} />
       {again}
     </Welcome>

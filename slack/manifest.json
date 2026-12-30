@@ -1,0 +1,21 @@
+{
+  "display_information": {
+    "name": "Mitra",
+    "description": "Find answers in the documents you're allowed to open",
+    "background_color": "#4a1433"
+  },
+  "features": {
+    "bot_user": { "display_name": "Mitra", "always_online": true },
+    "slash_commands": [
+      {
+        "command": "/mitra",
+        "url": "https://mitra.kajalpaliwal.in/api/slack",
+        "description": "Search your Mitra documents, or ask your admin",
+        "usage_hint": "dental cover | list | ask your question | help",
+        "should_escape": false
+      }
+    ]
+  },
+  "oauth_config": { "scopes": { "bot": ["commands"] } },
+  "settings": { "org_deploy_enabled": false, "socket_mode_enabled": false }
+}

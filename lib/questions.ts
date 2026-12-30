@@ -1,13 +1,14 @@
 import type { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { managerOf, sql, type Viewer, viewerOf } from "./access";
+import type { Via } from "./apps";
+import type { Caller } from "./claude";
 import { type Person, Refused } from "./workspace";
 
 export const MAX_QUESTION = 1000;
 export const MAX_REPLY = 2000;
 const MAX_OPEN = 20, PER_DAY = 30;
 const now = () => new Date().toISOString();
-type Via = "website" | "claude";
 
 function written(value: unknown, max: number, what: string) {
   const text = typeof value === "string" ? value.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, " ").replace(/\n{3,}/g, "\n\n").trim() : "";
@@ -69,10 +70,10 @@ export async function activityPage(person: Person, before: number) {
 }
 
 type Result = { content: { type: "text"; text: string }[]; isError?: boolean };
-type Shared = { open: (person: Person, action: string) => Promise<unknown>; reply: (work: Promise<string>) => Promise<Result> };
+type Shared = { open: (person: Caller, action: string) => Promise<unknown>; reply: (work: Promise<string>) => Promise<Result> };
 
-/** Claude's question tools. Only employees have an admin to ask, so nobody else is offered them. */
-export function addQuestionTools(server: McpServer, person: Person, { open, reply }: Shared) {
+/** The question tools for Claude and ChatGPT. Only employees have an admin to ask, so nobody else is offered them. */
+export function addQuestionTools(server: McpServer, person: Caller, { open, reply }: Shared) {
   if (person.accountType !== "employee") return;
   server.registerTool("send_question_to_admin", {
     title: "Send a question to the admin",
@@ -84,7 +85,7 @@ export function addQuestionTools(server: McpServer, person: Person, { open, repl
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
   }, ({ question }) => reply((async () => {
     await open(person, "questions");
-    await askAdmin(person, question, "claude");
+    await askAdmin(person, question, person.via);
     return "Sent. The admin will reply in Mitra. The person can see the reply on the Questions page, or ask you to check with list_my_questions.";
   })()));
   server.registerTool("list_my_questions", {

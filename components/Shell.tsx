@@ -3,7 +3,7 @@ import ActionForm from "./ActionForm";
 import type { Person } from "@/lib/workspace";
 
 export default function Shell({ person, place, admin = false, here, children }: { person: Person; place: string; admin?: boolean; here: string; children: ReactNode }) {
-  const links = [["/documents", "Documents"], ...(admin ? [["/people", "People"], ["/access", "Access"]] : []), ...(admin || person.accountType === "employee" ? [["/questions", "Questions"]] : []), ...(admin || person.accountType === "personal" ? [["/activity", "Activity"]] : [])];
+  const links = [["/documents", "Documents"], ...(admin ? [["/people", "People"], ["/access", "Access"]] : []), ...(admin || person.accountType === "employee" ? [["/questions", "Questions"]] : []), ...(admin || person.accountType === "personal" ? [["/activity", "Activity"]] : []), ["/connections", "Connections"]];
   return (
     <div className="shell">
       <aside>

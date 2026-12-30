@@ -17,7 +17,7 @@ export default function Welcome({ mode, type, query, children }: { mode?: "sign-
           <a href={`/sign-up${more}`} aria-current={mode === "sign-up" ? "page" : undefined}>Create account</a>
           <a href={`/sign-in${more}`} aria-current={mode === "sign-in" ? "page" : undefined}>Sign in</a>
         </nav>
-        {query && <p className="empty note">Sign in or create a personal account to connect Claude.</p>}
+        {query && <p className="empty note">Sign in or create a personal account to connect your app.</p>}
         <AccountForm mode={mode} type={type} next={query ? `/connect?${query}` : undefined} /></>}
       </main>
     </div>

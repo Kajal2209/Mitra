@@ -1,9 +1,8 @@
 import ActionForm from "./ActionForm";
-import ClaudeCard, { type Read } from "./ClaudeCard";
+import AppsCard from "./AppsCard";
 import DocumentRow from "./DocumentRow";
 import Upload from "./Upload";
 import type { Employee } from "@/lib/access";
-import type { Connection } from "@/lib/claude";
 import type { Question } from "@/lib/questions";
 import type { peoplePage } from "@/lib/workspace";
 import type { Doc, Tag } from "@/lib/documents";
@@ -11,9 +10,9 @@ import { MAX_LIBRARY, size, TAG_COLOURS } from "@/lib/limits";
 
 type Team = Awaited<ReturnType<typeof peoplePage>>;
 /** `kind`: a personal library, a workspace as its admin or an employee sees it, or an admin looking as an employee. */
-type Props = { kind: "personal" | "admin" | "employee" | "preview"; title: string; people?: Employee[]; team?: Team; question?: Question; as?: string; shown: Doc[]; tags: Tag[]; total: number; used: number; address: string; saved?: boolean; connected: Connection[]; read: Read[]; tag?: string; q?: string };
+type Props = { kind: "personal" | "admin" | "employee" | "preview"; title: string; people?: Employee[]; team?: Team; question?: Question; as?: string; shown: Doc[]; tags: Tag[]; total: number; used: number; saved?: boolean; connected: string[]; tag?: string; q?: string };
 
-export default function Library({ kind, title, people, team, question, as, shown, tags, total, used, address, saved = true, connected, read, tag, q }: Props) {
+export default function Library({ kind, title, people, team, question, as, shown, tags, total, used, saved = true, connected, tag, q }: Props) {
   const open = tags.find((t) => t.id === tag);
   const manage = kind === "personal" || kind === "admin", link = as ? `&as=${as}` : "", all = as ? `/documents?as=${as}` : "/documents";
   const line = (t: Tag) => {
@@ -58,7 +57,7 @@ export default function Library({ kind, title, people, team, question, as, shown
           {manage && <><details className="manage"><summary>New tag</summary><ActionForm path="/api/tags" send={{ action: "create" }} field={{ name: "name", label: "Any name you like" }} button="Add tag" /></details>
           <div className="space"><b>{size(used)} of {size(MAX_LIBRARY)} used</b><progress max={MAX_LIBRARY} value={used} aria-label="Space used" /><small>{total} {total === 1 ? "document" : "documents"}</small></div></>}
           {team && <div className="space"><b>Workspace code</b><p className="join">{team.code}</p><small>New people need your approval.</small></div>}
-          {kind !== "preview" && <ClaudeCard address={address} connected={connected} read={read} />}
+          {kind !== "preview" && <AppsCard connected={connected} />}
         </div>
       </div>
     </>

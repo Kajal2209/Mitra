@@ -1,14 +1,14 @@
-import { env } from "cloudflare:workers";
 import { redirect } from "next/navigation";
 import ActionForm from "@/components/ActionForm";
 import Library from "@/components/Library";
 import Shell from "@/components/Shell";
 import { employees, viewAs, viewerOf } from "@/lib/access";
-import { mcpAddress } from "@/lib/auth-options";
-import { connections, readByClaude } from "@/lib/claude";
+import { APPS } from "@/lib/apps";
+import { connections } from "@/lib/claude";
 import { dashboard } from "@/lib/documents";
 import { questionsFor } from "@/lib/questions";
 import { hasCode } from "@/lib/recovery";
+import { slackLink } from "@/lib/slack";
 import { currentPerson, isAdmin, latestRequest, membershipOf, peoplePage } from "@/lib/workspace";
 
 export const dynamic = "force-dynamic";
@@ -23,21 +23,21 @@ export default async function Documents({ searchParams }: { searchParams: Promis
   const membership = person.accountType === "personal" ? null : await membershipOf(person);
 
   if (person.accountType === "personal" || membership) {
-    const viewer = await viewerOf(person), admin = isAdmin(membership), address = mcpAddress(env.BETTER_AUTH_URL);
+    const viewer = await viewerOf(person), admin = isAdmin(membership);
     if (as) {
       const view = admin ? await viewAs(viewer, as).catch(() => null) : null;
       if (!view) redirect("/documents");
       return (
         <Shell person={person} place={`Admin, ${viewer.workspace}`} admin here="">
           <p className="empty preview">This is what {view.employee.name} sees, on Mitra and through Claude. Their private labels aren&apos;t shown. <a href="/access">Back to Access</a></p>
-          <Library kind="preview" title={`${viewer.workspace} documents`} {...await dashboard(view.viewer, { tag, q })} as={as} tag={tag} q={q} address={address} connected={[]} read={[]} />
+          <Library kind="preview" title={`${viewer.workspace} documents`} {...await dashboard(view.viewer, { tag, q })} as={as} tag={tag} q={q} connected={[]} />
         </Shell>
       );
     }
-    const [library, connected, read, people, team, questions, saved] = await Promise.all([dashboard(viewer, { tag, q }), connections(viewer), readByClaude(viewer), admin ? employees(viewer) : undefined, admin ? peoplePage(person) : undefined, admin ? questionsFor(viewer, 1) : [], hasCode(person)]);
+    const [library, apps, slack, people, team, questions, saved] = await Promise.all([dashboard(viewer, { tag, q }), connections(viewer), slackLink(person), admin ? employees(viewer) : undefined, admin ? peoplePage(person) : undefined, admin ? questionsFor(viewer, 1) : [], hasCode(person)]);
     return (
       <Shell person={person} place={!membership ? "Personal library" : admin ? `Admin, ${membership.workspace}` : membership.workspace} admin={admin} here="/documents">
-        <Library kind={!membership ? "personal" : admin ? "admin" : "employee"} title={membership ? `${membership.workspace} documents` : "My documents"} {...library} address={address} saved={saved} connected={connected} read={read} people={people} team={team} question={questions.find((x) => x.status === "open")} tag={tag} q={q} />
+        <Library kind={!membership ? "personal" : admin ? "admin" : "employee"} title={membership ? `${membership.workspace} documents` : "My documents"} {...library} saved={saved} connected={[...new Set([...apps.map((a) => APPS[a.via]), ...(slack ? [APPS.slack] : [])])]} people={people} team={team} question={questions.find((x) => x.status === "open")} tag={tag} q={q} />
       </Shell>
     );
   }

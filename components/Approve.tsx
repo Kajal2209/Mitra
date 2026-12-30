@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { post } from "@/lib/post";
 
-/** Sends the person's choice, then returns them to Claude. */
+/** Sends the person's choice, then returns them to the app. */
 export default function Approve({ query, name }: { query: string; name: string }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -11,7 +11,7 @@ export default function Approve({ query, name }: { query: string; name: string }
     setError("");
     const { error: problem, data } = await post("/api/auth/oauth2/consent", { accept, oauth_query: query });
     if (!problem && data?.url) return location.assign(data.url);
-    setError("That didn't work. Go back to Claude and connect Mitra again.");
+    setError(`That didn't work. Go back to ${name} and connect Mitra again.`);
     setBusy(false);
   }
   return (
