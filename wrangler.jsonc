@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mitra",
+  "compatibility_date": "2026-12-30",
+  "main": "vinext/server/fetch-handler",
+  "assets": {
+    "directory": "dist/client",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/*",
+      "!/_next/static/*",
+      "!/*/_next/static/*"
+    ]
+  },
+  "vars": {
+    "BETTER_AUTH_URL": "https://mitra.paliwalkajal2209.workers.dev"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mitra",
+      "database_id": "08fb03e2-7173-46ab-9edb-8c0c7b4645ae",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "name": "mitra",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "npm",
+  "dependencies": {
+    "@better-auth/cimd": "1.7.32",
+    "@better-auth/mcp": "1.7.32",
+    "@better-auth/oauth-provider": "1.7.32",
+    "@fontsource-variable/atkinson-hyperlegible-next": "6.0.0",
+    "@modelcontextprotocol/server": "2.6.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "@vinext/cloudflare": "1.5.1",
+    "better-auth": "1.7.32",
+    "mammoth": "1.13.1",
+    "pdfjs-dist": "6.5.438",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-server-dom-webpack": "19.3.1",
+    "tesseract.js": "7.0.0",
+    "vinext": "1.4.9",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.72.4",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "@vitejs/plugin-rsc": "0.5.41",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "wrangler": "4.177.0"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "node scripts/copy-readers.mjs && vite build",
+    "start": "wrangler dev --config dist/server/wrangler.json --port 3000 --persist-to .wrangler/state",
+    "deploy": "vinext-cloudflare deploy --config dist/server/wrangler.json",
+    "db:auth-sql": "node scripts/build-auth-migration.ts",
+    "db:local": "wrangler d1 migrations apply mitra --local",
+    "db:live": "wrangler d1 migrations apply mitra --remote",
+    "types": "wrangler types",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "predev": "node scripts/copy-readers.mjs"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

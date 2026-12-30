@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mitra build plan</title>
+<meta name="claude:search" content="A build plan for Mitra, a private document library that people connect to their own Claude. It has clickable mock screens for sign-in, tag dashboards, workspace people and an access grid, then the database schema, hosting choices, security limits, build steps and open decisions. Plum and blush look with folder tabs.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0b14);--ink:light-dark(#2a0d1e,#fbe9ee);--soft:light-dark(#6b4a5c,#d0aebd);--blush:light-dark(#fbe1e6,#351527);--card:light-dark(#fff,#260f1c);--line:light-dark(#e3c3cc,#5a2f45);--plum:#4a1433;--main:light-dark(#4a1433,#f7b9c8);--on:light-dark(#fff,#2a0d1e);--yes:light-dark(#00736c,#4fd3c8);--yesbg:light-dark(#d5f3f0,#0d3b39);--no:light-dark(#b5351b,#ff9d85)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible Next",Verdana,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,4.5vw,64px) max(4vw,16px)}.in{max-width:1180px;margin:auto}
+.top{background:var(--plum);color:#fff;padding-bottom:0}.top p{max-width:66ch;color:#fbe1e6;margin:12px 0 0}
+.blush{background:var(--blush)}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 10px;font-weight:800}
+h3{font-size:19px;margin:0 0 6px;line-height:1.25}p{margin:0 0 12px;max-width:70ch}
+nav{display:flex;gap:20px;overflow-x:auto;margin-top:18px}nav a{flex:none;color:#fff;padding:10px 0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px}
+button.go{background:var(--main);color:var(--on);border-color:var(--main);font-weight:600}
+input,select{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 12px;width:100%}
+:focus-visible{outline:3px solid #00a39a;outline-offset:2px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:28px;padding:4px 4px 0}
+nav,.tabs{scrollbar-width:none}
+.tabs button{flex:none;border:0;border-radius:12px 12px 0 0;background:#74365a;color:#fff}
+.tabs button[aria-pressed=true]{background:var(--blush);color:var(--ink);font-weight:800}
+#stage{background:var(--blush);padding:clamp(12px,2.5vw,28px) max(4vw,16px) clamp(32px,4vw,56px)}
+.app{max-width:1180px;margin:auto;background:var(--card);border-radius:14px;min-height:540px;display:grid;grid-template-columns:200px minmax(0,1fr);overflow:hidden;box-shadow:0 18px 40px #4a143326}
+.side{background:var(--plum);color:#fff;padding:22px 16px}.side b{font-size:22px;display:block;margin-bottom:22px}
+.side span{display:block;padding:9px 10px;border-radius:8px;color:#fbe1e6}.side .on{background:#fff;color:#4a1433;font-weight:600}
+.main{padding:clamp(16px,2.6vw,30px)}.main h3{font-size:24px}
+.auth{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.auth .side{padding:clamp(20px,4vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:28px}.auth .side strong{font-size:clamp(26px,3.4vw,38px);line-height:1.1}
+.kinds{display:grid;gap:8px;margin:14px 0 18px}.kinds button{text-align:left}.kinds b{display:block}.kinds small,small{font-size:14px;color:var(--soft)}
+.kinds [aria-pressed=true]{border:2px solid var(--main);background:var(--blush)}
+label{display:block;margin-bottom:12px;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>input{flex:1 1 180px;width:auto}
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:20px 12px;margin:26px 0 22px}
+.folder{position:relative;text-align:left;border:0;border-radius:0 10px 10px;background:var(--c);color:#2a0d1e;padding:14px;min-height:78px}
+.folder::before{content:"";position:absolute;left:0;top:-11px;width:46%;height:12px;border-radius:8px 8px 0 0;background:var(--c)}
+.folder b{display:block;font-size:17px;overflow-wrap:anywhere}.folder[aria-pressed=true]{box-shadow:0 0 0 3px var(--main)}
+.docs{border-top:1px solid var(--line);margin-top:16px}
+.doc{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);padding:11px 0}.doc>span:first-child{flex:1 1 230px}.doc>span:first-child b{display:block}
+.tag{display:inline-block;background:var(--c);color:#2a0d1e;border-radius:4px 9px 9px 4px;padding:2px 10px;font-size:14px}
+.tick{min-height:44px}.tick[aria-pressed=true]{background:var(--yesbg);color:var(--yes);border-color:var(--yes);font-weight:600}
+.edit{background:var(--blush);border-radius:10px;padding:14px;margin:8px 0 14px;width:100%}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.grid td,.grid th{padding:6px;vertical-align:middle;min-width:104px}.grid button{width:100%;padding:6px;font-size:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px 32px}
+.yes{color:var(--yes)}.no{color:var(--no)}
+.chat{background:var(--blush);border-radius:12px;padding:16px;margin-top:18px}.chat p{margin:0 0 8px}
+ol.flow{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px}
+.flow li{position:relative;background:var(--card);border-radius:10px;padding:16px;font-size:15px}.flow b{display:block;font-size:17px;margin-bottom:4px}
+.flow li+li::before{content:"";position:absolute;left:-19px;top:28px;border:8px solid transparent;border-left-color:var(--main)}
+.flow .key{background:var(--plum);color:#fff}
+.tables{columns:3 280px;column-gap:18px;margin:14px 0 28px}
+.t{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:4px 12px 12px;margin-bottom:18px;overflow:hidden}
+.t h4{margin:0;padding:9px 13px;background:var(--plum);color:#fff;font-size:16px}.t p{padding:9px 13px 0;margin:0;font-size:14px;color:var(--soft)}
+.t dl{margin:0;padding:8px 13px 12px;font-size:14px}.t dl div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.t dt{font-weight:600}.t dd{margin:0;text-align:right;color:var(--soft)}
+.steps{margin:20px 0 0;padding:0;list-style:none}.steps li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 28px;padding:15px 0;border-top:1px solid var(--line)}
+.ask{background:var(--plum);color:#fff}.ask li{border-color:#8a4a6c}.ask a{color:#fff}
+ul{padding-left:20px;margin:8px 0}li{margin-bottom:6px}.band a:not(nav a){color:inherit}
+@media(max-width:900px){ol.flow{grid-template-columns:1fr;gap:22px}.flow li+li::before{left:20px;top:-17px;border-color:var(--main) transparent transparent}}
+@media(max-width:680px){.app,.auth{grid-template-columns:minmax(0,1fr)}.app:not(.auth) .side{display:flex;overflow-x:auto;gap:4px;padding:10px;align-items:center}.app:not(.auth) .side>*{flex:none;margin:0}.auth .side p{display:none}.steps li{grid-template-columns:1fr}
+.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td:first-child{font-weight:800}.stack td[data-l]::before{content:attr(data-l) ": ";font-weight:600}}
+</style></head><body>
+<header class="band top"><div class="in"><h1>Mitra build plan</h1>
+<p>People keep documents in Mitra, sort them with tags, and ask about them from their own Claude. Mitra runs no AI. It stores, sorts, searches and decides who may see what.</p>
+<nav aria-label="Sections"><a href="#screens">Screens</a><a href="#question">How a question works</a><a href="#access">Access rules</a><a href="#schema">Schema</a><a href="#stack">Cloudflare</a><a href="#security">Security</a><a href="#steps">Build order</a><a href="#need">What I need</a></nav>
+<div class="tabs" id="tabs" role="group" aria-label="Choose a screen"></div></div></header>
+<div id="screens"><div id="stage"></div></div>
+<section class="band"><div class="in"><p style="margin:0">These screens work. In <b>Access</b>, switch a permission on or off, then open <b>Employee</b> to see the change. All names and files are samples, and nothing is saved.</p></div></section>
+
+<section class="band blush" id="question"><div class="in"><h2>Permissions are checked before Claude sees anything</h2>
+<ol class="flow"><li><b>Ask in Claude</b>"What is our refund limit?" uses the person's own Claude plan.</li><li><b>Claude calls Mitra</b>It connects as that person, after they signed in and approved it once.</li><li class="key"><b>Mitra filters first</b>Only documents this person may open are searched.</li><li><b>Matching text goes back</b>Each passage carries its document name, page and date.</li><li><b>Claude answers</b>It cites the document. With no match, it can send the question to the admin.</li></ol>
+<div class="two" style="margin-top:28px"><div><h3>What Claude can do in Mitra</h3><ul><li>List your tags and documents</li><li>Search the text inside documents</li><li>Read a document, or look at an image</li><li>Send an unanswered question to the company admin</li></ul></div><div><h3>What it can't do</h3><ul><li>Upload, edit, delete or share anything</li><li>Change tags or permissions</li><li>Learn that a hidden document exists: "not allowed" and "not found" look the same</li></ul></div></div></div></section>
+
+<section class="band" id="access"><div class="in"><h2>Tags sort documents and control access</h2><p>A company admin marks each tag as open or restricted, then chooses who gets the restricted ones.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Document</th><th>Who can see it</th><th>Example</th></tr></thead><tbody>
+<tr><td>Has only open tags</td><td>Everyone in the workspace</td><td data-l="Example">Employee handbook</td></tr>
+<tr><td>Has a restricted tag</td><td>People given that tag</td><td data-l="Example">Sales price list</td></tr>
+<tr><td>Has two restricted tags</td><td>Only people given both</td><td data-l="Example">Commission plan: Sales and Salary</td></tr>
+<tr><td>Set to "named people only"</td><td>Those people, whatever its tags</td><td data-l="Example">Ravi's payslip: Ravi only</td></tr>
+<tr><td>Has no tag yet</td><td>Admins only</td><td data-l="Example">A file just uploaded</td></tr></tbody></table></div>
+<p style="margin-top:18px"><b>One limit to know:</b> access applies to whole documents. If one sheet lists everybody's salary, Mitra can't show Ravi only his row. Upload one file per person for that.</p></div></section>
+
+<section class="band blush" id="schema"><div class="in"><h2>Database schema</h2><p>Every document belongs to one library. A personal account has a private library and each workspace has a shared one, so the same code handles both. An arrow (→) marks a link to another table.</p>
+<h3>Documents, tags and access</h3><div class="tables" id="t1"></div><h3>Accounts, workspaces and Claude connections</h3><p>Better Auth creates and manages these, except for the join requests table. Only the main fields are shown.</p><div class="tables" id="t2"></div></div></section>
+
+<section class="band" id="stack"><div class="in"><h2>On Cloudflare, use its own database instead of MongoDB</h2>
+<p>MongoDB can work, but it would add a second company, a slower connection and less recovery on the free plan. Claude never reads the database directly, so MongoDB gives it no advantage.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Free plan</th><th>Cloudflare D1 + R2 (recommended)</th><th>MongoDB Atlas</th></tr></thead><tbody>
+<tr><td>Space</td><td data-l="Cloudflare">500 MB per database, plus 10 GB for files</td><td data-l="MongoDB">512 MB in total</td></tr>
+<tr><td>Undo a disaster</td><td data-l="Cloudflare">Restore the database to any point in the last 7 days. This doesn't cover files</td><td data-l="MongoDB">Backups not generally available</td></tr>
+<tr><td>Connection</td><td data-l="Cloudflare">Built into Cloudflare</td><td data-l="MongoDB">Over the internet; Cloudflare's Hyperdrive connection service doesn't support it</td></tr>
+<tr><td>Text search</td><td data-l="Cloudflare">Included</td><td data-l="MongoDB">Included, up to 3 search indexes</td></tr>
+<tr><td>When unused</td><td data-l="Cloudflare">No pause found in its docs</td><td data-l="MongoDB">Pauses after 30 days with no connections</td></tr></tbody></table></div>
+<div class="two" style="margin-top:28px"><div><h3>The rest of the build</h3><ul><li><b>Next.js 16</b> for the website and server, in TypeScript</li><li><b>Better Auth</b> for email and password, workspaces and the Claude connection</li><li><b>D1</b> for data and searchable text, <b>R2</b> for original files</li><li><b>The uploader's browser</b> pulls text from PDF, Word (.docx), text files and images, with nothing to install</li></ul></div>
+<div><h3>Two risks to test first</h3><ul><li><b>Free plan speed limit.</b> Cloudflare allows 10 ms of computing per request. Secure password checks may need more. If so, the paid plan starts at $5 a month. I won't weaken passwords to stay free.</li><li><b>Next.js on Cloudflare.</b> Cloudflare recommends a tool called vinext, which is still in beta. The older one, OpenNext, is the fallback.</li></ul></div></div></div></section>
+
+<section class="band blush" id="security"><div class="in"><h2>What "secure" will and won't mean</h2><div class="two"><div><h3>Built in</h3><ul><li>Passwords are stored only as secure hashes</li><li>Files are private, with no public links</li><li>Every page, download and Claude request checks access again</li><li>Removing someone or a permission takes effect on their next request</li><li>Text inside documents is treated as information, never as instructions</li><li>An activity log shows who opened what, and whether through Claude</li><li>Automated tests try to reach other people's documents</li></ul></div><div><h3>Limits to tell users about</h3><ul><li>Any text Claude reads goes to that person's Claude account. Mitra can't take it back later</li><li>Whoever runs Mitra's Cloudflare account could technically open the stored data. It isn't end-to-end encrypted</li><li>Company admins can see every document in their workspace, but never a personal library</li><li>Without email checks, Mitra can't prove that someone owns the address they signed up with</li></ul></div></div></div></section>
+
+<section class="band" id="steps"><div class="in"><h2>Build order</h2><p>Each step ends with something you can try.</p><ol class="steps">
+<li><b>Test the risky parts</b><span>A tiny Next.js app on Cloudflare with one sign-in. Measure whether the free plan is enough.</span></li>
+<li><b>Sign-in and accounts</b><span>Personal, company and employee sign-up, plus the full database.</span></li>
+<li><b>Personal library</b><span>Upload, reading text, tags, notes, search and the tag dashboard.</span></li>
+<li><b>Claude connection</b><span>Connect, approve, ask, disconnect. Tested in a real Claude account.</span></li>
+<li><b>Workspaces</b><span>Workspace code, join requests, access grid, named people and "view as employee".</span></li>
+<li><b>Questions and activity</b><span>Unanswered questions reach the admin, who replies. Activity log.</span></li>
+<li><b>Security tests and launch</b><span>Attempted cross-account access, final checks, then publish.</span></li>
+<li><b>Later</b><span>ChatGPT, where its plan allows custom connections. Slack too, but with no AI of its own, a Mitra bot there could only show matching passages, not write answers.</span></li></ol>
+<p style="margin-top:16px">The current Python version stays untouched until the new one works. I'll ask before removing it.</p></div></section>
+
+<section class="band ask" id="need"><div class="in"><h2>What I need from you</h2><ol class="steps">
+<li><b>Approve the database</b><span>D1 and R2 instead of MongoDB. This is my recommendation.</span></li>
+<li><b>Decide on the $5</b><span>If the test shows the free plan is too small, may the project use the $5-a-month plan, or must it stay free? If it must stay free, we'd need a different host.</span></li>
+<li><b>Choose how forgotten passwords work</b><span>Admins can give employees a reset link. Personal and company accounts need Mitra to send email, which means a sending service and probably your own domain. I suggest launching the demo without it and adding it before real users.</span></li>
+<li><b>Create a Cloudflare account</b><span>Not needed to start, since I can build on your computer first. You'll sign in yourself and switch on R2, which has a checkout step. I couldn't confirm whether it asks for a card. Never send me passwords or keys.</span></li>
+<li><b>A Claude account for testing</b><span>The Free plan works, with a limit of one custom connector.</span></li></ol>
+<h3 style="margin-top:28px">Choices I made for you</h3><ul><li>One email has one account type, so an employee uses a different email for a personal library</li><li>Only admins upload company documents and create access tags. Employees can make private labels that never change access</li><li>Files can be up to 20 MB, and image text is read in English at first</li><li>Photos without text are found by title, tag and note</li></ul>
+<p style="margin-top:24px;font-size:14px;color:#fbe1e6">Limits checked in December 2026: <a href="https://developers.cloudflare.com/workers/platform/limits/">Workers</a>, <a href="https://developers.cloudflare.com/d1/platform/limits/">D1</a>, <a href="https://developers.cloudflare.com/r2/pricing/">R2</a>, <a href="https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/">Next.js on Cloudflare</a>, <a href="https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/">MongoDB free plan</a>, <a href="https://www.better-auth.com/docs/plugins/mcp">Better Auth</a>, <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Claude connectors</a>.</p></div></section>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const colours=['#ffc2a8','#a9e3dd','#f6b3cd','#ffe08a','#c9c3f5','#bfe0a6']
+let S={screen:'login',kind:'personal',filter:'',q:'',edit:-1,who:'Ravi Menon',
+pTags:['Home','Health','Tax','Identity'],
+pDocs:[['Rent agreement 2026.pdf',['Home'],'Ends 31 August'],['Health insurance policy.pdf',['Health'],''],['Blood test, October.jpg',['Health'],'Text read from image'],['Tax return 2025.pdf',['Tax'],''],['Passport scan.jpg',['Identity'],'Text read from image'],['Laptop warranty.docx',['Home'],'']],
+tags:[['Handbook',0],['Sales',1],['Technical',1],['Salary',1]],
+people:['Ravi Menon','Sofia Lindqvist','James Whitfield'],asks:['Meera Shah','Tom Becker'],
+give:{'Ravi Menon':['Technical'],'Sofia Lindqvist':['Sales'],'James Whitfield':['Sales','Salary']}}
+const docs=[['Employee handbook.pdf',['Handbook']],['Leave policy.docx',['Handbook']],['Sales price list 2026.pdf',['Sales']],['Harbour Foods proposal.docx',['Sales']],['API setup guide.pdf',['Technical']],['Server room layout.jpg',['Technical']],['Salary bands 2026.pdf',['Salary']],['Commission plan.pdf',['Sales','Salary']],['Payslip, Ravi, November.pdf',['Salary'],'Ravi Menon'],['Payslip, Sofia, November.pdf',['Salary'],'Sofia Lindqvist'],['Board notes.docx',[]]]
+const screens={login:'Sign in',personal:'Personal',admin:'Company admin',people:'People',access:'Access',employee:'Employee',claude:'Connect Claude'}
+const col=t=>{let i=S.pTags.indexOf(t);if(i<0)i=S.tags.findIndex(x=>x[0]===t);return colours[Math.max(i,0)%6]}
+const tag=t=>`<span class="tag" style="--c:${col(t)}">${esc(t)}</span>`
+const can=(p,d)=>d[2]?d[2]===p:d[1].length>0&&d[1].every(t=>!S.tags.find(x=>x[0]===t)[1]||S.give[p].includes(t))
+const side=(on,items)=>`<div class="side"><b>Mitra</b>${items.map(x=>`<span class="${x===on?'on':''}">${x}</span>`).join('')}</div>`
+const app=(on,items,body)=>`<div class="app">${side(on,items)}<div class="main">${body}</div></div>`
+const co=['Documents','People','Access','Questions','Activity'],me=['Documents','Connect Claude','Activity']
+const folders=(tags,list)=>`<div class="folders">${tags.map(t=>`<button class="folder" style="--c:${col(t)}" data-a="filter" data-v="${esc(t)}" aria-pressed="${S.filter===t}"><b>${esc(t)}</b>${(n=>n+(n===1?' document':' documents'))(list.filter(d=>d[1].includes(t)).length)}</button>`).join('')}</div>`
+const pick=l=>l.filter(d=>(!S.filter||d[1].includes(S.filter))&&(d[0]+d[1]+(d[2]||'')).toLowerCase().includes(S.q.toLowerCase()))
+const search=`<div class="row"><input id="q" type="search" aria-label="Search documents" placeholder="Search names, tags and notes">`
+const none='<p style="padding:16px 0">No documents match. Clear the search or choose another tag.</p>'
+const lists={
+personal:()=>pick(S.pDocs).map(d=>{const i=S.pDocs.indexOf(d);return `<div class="doc"><span><b>${esc(d[0])}</b><small>${esc(d[2])}</small></span>${d[1].map(tag).join('')}<button data-a="edit" data-v="${i}">${S.edit===i?'Done':'Edit tags'}</button>${S.edit===i?`<div class="edit row">${S.pTags.map(t=>`<button class="tick" data-a="ptag" data-v="${esc(t)}" aria-pressed="${d[1].includes(t)}">${esc(t)}</button>`).join('')}</div>`:''}</div>`}).join('')||none,
+admin:()=>pick(docs).map(d=>`<div class="doc"><span><b>${d[0]}</b><small>${d[2]?'Only '+d[2]:d[1].length?'Follows its tags':'Admins only until tagged'}</small></span>${d[1].map(tag).join('')||'<span class="no">No tag</span>'}</div>`).join('')||none,
+employee:()=>pick(docs.filter(d=>can(S.who,d))).map(d=>`<div class="doc"><span><b>${d[0]}</b>${d[2]?'<small>Shared only with you</small>':''}</span>${d[1].map(tag).join('')}</div>`).join('')||none}
+const views={
+login(){const k={personal:['Personal','Your own private library'],company:['Company','Create a workspace for your team'],employee:['Employee','Join your company workspace']}
+const extra={personal:'',company:'<label>Company name<input id="f3" readonly value="Harbour Studio"></label>',employee:'<label>Workspace code<input id="f3" readonly value="HARBOUR-7K2Q"></label>'}[S.kind]
+return `<div class="app auth"><div class="side"><b style="margin:0">Mitra</b><strong>Your documents, answered in your own Claude.</strong><p>Only you, and the people you choose, can open them.</p></div><div class="main"><h3>Create your account</h3><div class="kinds">${Object.entries(k).map(([i,v])=>`<button data-a="kind" data-v="${i}" aria-pressed="${S.kind===i}"><b>${v[0]}</b><small>${v[1]}</small></button>`).join('')}</div>${extra}<label>Email<input id="f1" readonly value="name@example.com"></label><label>Password<input id="f2" readonly value="••••••••••••"></label><button class="go" data-a="enter">${{personal:'Create account',company:'Create workspace',employee:'Ask to join'}[S.kind]}</button> <small>Sample form, nothing is sent. The sign-in page has the same three choices.</small></div></div>`},
+personal:()=>app('Documents',me,`<h3>My documents</h3>${search}<button class="go" disabled>Upload</button></div>${folders(S.pTags,S.pDocs)}<div class="row"><input id="newtag" maxlength="24" aria-label="New tag name" placeholder="Any tag you like, such as Travel"><button data-a="addtag">Add tag</button></div><div class="docs" id="list">${lists.personal()}</div>`),
+admin:()=>app('Documents',co,`<h3>Harbour Studio documents</h3>${search}<button class="go" disabled>Upload</button></div>${folders(S.tags.map(t=>t[0]),docs)}<div class="docs" id="list">${lists.admin()}</div>`),
+people:()=>app('People',co,`<h3>People</h3><p>Employees join with the code <b>HARBOUR-7K2Q</b>. They see nothing until you approve them.</p>${S.asks.length?`<h4>Waiting to join</h4><div class="docs">${S.asks.map(p=>`<div class="doc"><span><b>${p}</b></span><button class="go" data-a="approve" data-v="${p}">Approve</button><button data-a="decline" data-v="${p}">Decline</button></div>`).join('')}</div>`:'<p>No one is waiting to join.</p>'}<h4>In the workspace</h4><div class="docs">${S.people.map(p=>`<div class="doc"><span><b>${p}</b><small>Employee</small></span><span>${S.give[p].map(tag).join(' ')||'<small>Open tags only</small>'}</span></div>`).join('')}</div>`),
+access:()=>app('Access',co,`<h3>Who can see what</h3><p>Choose whether each tag is open or restricted, then give people the restricted ones.</p><div class="scroll"><table class="grid"><thead><tr><th>Person</th>${S.tags.map(t=>`<th>${t[0]}<br><button data-a="lock" data-v="${t[0]}" aria-label="${t[0]} is ${t[1]?'restricted':'open'}. Change it">${t[1]?'Restricted':'Open'}</button></th>`).join('')}</tr></thead><tbody>${S.people.map(p=>`<tr><td><b>${p}</b></td>${S.tags.map(t=>{const y=S.give[p].includes(t[0]);return `<td>${t[1]?`<button class="tick" data-a="give" data-v="${p}|${t[0]}" aria-pressed="${y}" aria-label="${p}, ${t[0]}">${y?'Can see':'No access'}</button>`:'<span class="yes">Everyone</span>'}</td>`}).join('')}</tr>`).join('')}</tbody></table></div><h4>Check one person</h4><label>Person<select id="who">${S.people.map(p=>`<option ${p===S.who?'selected':''}>${p}</option>`).join('')}</select></label><div class="two"><div><b class="yes">Can see</b><ul>${docs.filter(d=>can(S.who,d)).map(d=>`<li>${d[0]}</li>`).join('')||'<li>Nothing yet</li>'}</ul></div><div><b class="no">Hidden</b><ul>${docs.filter(d=>!can(S.who,d)).map(d=>`<li>${d[0]}</li>`).join('')||'<li>Nothing</li>'}</ul></div></div>`),
+employee(){const mine=docs.filter(d=>can(S.who,d)),tags=S.tags.map(t=>t[0]).filter(t=>mine.some(d=>d[1].includes(t))),pay=can(S.who,docs[6])
+return app('Documents',me,`<label>View the page as<select id="who">${S.people.map(p=>`<option ${p===S.who?'selected':''}>${p}</option>`).join('')}</select></label><h3>Documents for ${S.who}</h3>${search}</div>${folders(tags,mine)}<div class="docs" id="list">${lists.employee()}</div><div class="chat"><p><b>The same limits in Claude</b></p><p>${S.who.split(' ')[0]}: What are the salary bands?</p><p>Claude: ${pay?'They are listed in <b>Salary bands 2026.pdf</b>, page 1.':"I couldn't find that in the documents available to you. Shall I send the question to your admin?"}</p></div>`)},
+claude:()=>app('Connect Claude',me,`<h3>Connect Claude</h3><p>Use Mitra inside the Claude account you already have.</p><ol class="steps"><li><b>Copy your Mitra address</b><span><input id="addr" aria-label="Mitra address" readonly value="https://mitra.example.com/mcp"></span></li><li><b>Add it in Claude</b><span>Open the connector settings in Claude and add a custom connector.</span></li><li><b>Sign in and approve</b><span>Claude opens Mitra. Check your account, then press Allow.</span></li></ol><div class="chat"><p><b>Claude wants to read your Mitra documents</b></p><p>It can search and read the documents you can open. It can't change, delete or share them.</p><div class="row"><button class="go" disabled>Allow</button><button disabled>Cancel</button></div></div><p style="margin-top:16px">You can disconnect Claude from this page at any time.</p>`)}
+function draw(){$('tabs').innerHTML=Object.entries(screens).map(([k,v])=>`<button data-a="screen" data-v="${k}" aria-pressed="${S.screen===k}">${v}</button>`).join('');$('stage').innerHTML=views[S.screen]();if($('q'))$('q').value=S.q}
+const flip=(a,v)=>a.includes(v)?a.splice(a.indexOf(v),1):a.push(v)
+const acts={screen(v){S.screen=v;S.filter='';S.q='';S.edit=-1},kind(v){S.kind=v},enter(){acts.screen({personal:'personal',company:'admin',employee:'people'}[S.kind])},filter(v){S.filter=S.filter===v?'':v},edit(v){S.edit=S.edit===+v?-1:+v},ptag(v){flip(S.pDocs[S.edit][1],v)},addtag(){const v=$('newtag').value.trim();if(v&&!S.pTags.some(t=>t.toLowerCase()===v.toLowerCase()))S.pTags.push(v)},approve(v){S.people.push(v);S.give[v]=[];acts.decline(v)},decline(v){S.asks=S.asks.filter(p=>p!==v)},lock(v){const t=S.tags.find(t=>t[0]===v);t[1]=t[1]?0:1},give(v){const[p,t]=v.split('|');flip(S.give[p],t);S.who=p}}
+const save=()=>window.claude?.hot?.snapshot?.(()=>S)
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const{a,v}=b.dataset;const sx=$('tabs').scrollLeft,gx=document.querySelector('.grid')?.parentNode.scrollLeft||0;acts[a](v);draw();$('tabs').scrollLeft=sx;const g=document.querySelector('.grid');if(g)g.parentNode.scrollLeft=gx;save();[...document.querySelectorAll('[data-a]')].find(x=>x.dataset.a===a&&x.dataset.v===v)?.focus({preventScroll:true})})
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;$('list').innerHTML=lists[S.screen]();save()}})
+document.addEventListener('change',e=>{if(e.target.id==='who'){S.who=e.target.value;S.filter='';draw();$('who').focus();save()}})
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='newtag'){acts.addtag();draw();$('newtag').focus();save()}})
+const T1=[['library','One per personal account or workspace',['id',''],['kind','personal or workspace'],['ownerUserId','→ user, if personal'],['organizationId','→ organization, if workspace']],
+['document','One uploaded file',['id',''],['libraryId','→ library'],['title',''],['note','your own text'],['fileKey','location in R2'],['fileType, sizeBytes',''],['textStatus','ready, no text, failed'],['audience','by tags or named people'],['documentDate','optional'],['uploadedBy','→ user'],['createdAt, updatedAt','']],
+['tag','Any name you like',['id',''],['libraryId','→ library'],['name, colour',''],['access','open or restricted'],['labelOwnerId','→ member, if a private label']],
+['document_tag','A document can have many tags',['documentId','→ document'],['tagId','→ tag'],['addedBy','→ user']],
+['tag_access','Who was given a restricted tag',['tagId','→ tag'],['memberId','→ member'],['grantedBy, grantedAt','']],
+['document_person','For "named people only"',['documentId','→ document'],['memberId','→ member']],
+['passage','Searchable piece of a document',['id',''],['documentId','→ document'],['position, page, heading',''],['text','has a search index']],
+['question','Sent to an admin when no answer is found',['id',''],['libraryId','→ library'],['askedBy','→ user'],['question, reply',''],['status','open or answered']],
+['activity','Who did what',['id',''],['libraryId','→ library'],['userId','→ user'],['documentId','→ document'],['action','opened, uploaded, shared…'],['via','website or Claude'],['createdAt','']]]
+const T2=[['user','A person',['id',''],['name, email','email is unique'],['accountType','personal, company, employee']],
+['account','How they sign in',['userId','→ user'],['password','secure hash only']],
+['session','A signed-in browser',['userId','→ user'],['token, expiresAt',''],['activeOrganizationId','→ organization']],
+['organization','A company workspace',['id',''],['name, slug',''],['joinCode','can be replaced']],
+['member','A person in a workspace',['id',''],['organizationId','→ organization'],['userId','→ user'],['role','owner, admin, member']],
+['join_request','Our own table: employees asking to join',['id',''],['organizationId','→ organization'],['userId','→ user'],['status','waiting, approved, declined'],['decidedBy, decidedAt','']],
+['Claude connection tables','Created by Better Auth',['oauthClient','the connected app'],['oauthConsent','what the person approved'],['oauthAccessToken','short-lived access'],['oauthRefreshToken','keeps it connected']]]
+const show=l=>l.map(([n,p,...f])=>`<div class="t"><h4>${n}</h4><p>${p}</p><dl>${f.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>`).join('')
+$('t1').innerHTML=show(T1);$('t2').innerHTML=show(T2)
+const start=d=>{if(d&&d.screen)S=d;draw()}
+draw();if(window.claude?.hot?.ready)window.claude.hot.ready(start)
+}</script></body></html>

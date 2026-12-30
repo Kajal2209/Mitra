@@ -1,0 +1,242 @@
+[
+  {
+    "file": "acceptable-use-policy.md",
+    "title": "Acceptable Use Policy",
+    "department": "IT",
+    "owner": "Daniel Okafor",
+    "last_updated": "2026-01-12",
+    "access_level": "everyone"
+  },
+  {
+    "file": "account-security-quick-guide.pdf",
+    "title": "Account Security Quick Guide",
+    "department": "IT",
+    "owner": "Hannah Brooks",
+    "last_updated": "2025-03-17",
+    "access_level": "everyone"
+  },
+  {
+    "file": "annual-leave-policy.md",
+    "title": "Annual Leave Policy",
+    "department": "HR",
+    "owner": "Priya Nair",
+    "last_updated": "2026-03-10",
+    "access_level": "everyone"
+  },
+  {
+    "file": "benefits-overview.pdf",
+    "title": "Employee Benefits Overview",
+    "department": "HR",
+    "owner": "Marcus Oyelaran",
+    "last_updated": "2025-01-13",
+    "access_level": "employees"
+  },
+  {
+    "file": "business-travel-guide.pdf",
+    "title": "Business Travel Guide",
+    "department": "HR",
+    "owner": "Elena Costa",
+    "last_updated": "2026-01-28",
+    "access_level": "everyone"
+  },
+  {
+    "file": "code-of-conduct.pdf",
+    "title": "Code of Conduct",
+    "department": "HR",
+    "owner": "Priya Nair",
+    "last_updated": "2024-09-16",
+    "access_level": "everyone"
+  },
+  {
+    "file": "data-handling-policy.md",
+    "title": "Data Handling Policy",
+    "department": "IT",
+    "owner": "Daniel Okafor",
+    "last_updated": "2026-07-20",
+    "access_level": "everyone"
+  },
+  {
+    "file": "disciplinary-investigations-procedure.pdf",
+    "title": "Disciplinary Investigations Procedure",
+    "department": "HR",
+    "owner": "Priya Nair",
+    "last_updated": "2026-03-03",
+    "access_level": "hr_only"
+  },
+  {
+    "file": "employee-referral-programme.md",
+    "title": "Employee Referral Programme",
+    "department": "HR",
+    "owner": "Elena Costa",
+    "last_updated": "2026-01-19",
+    "access_level": "everyone"
+  },
+  {
+    "file": "expense-policy.md",
+    "title": "Expense Policy",
+    "department": "HR",
+    "owner": "Elena Costa",
+    "last_updated": "2026-05-12",
+    "access_level": "everyone"
+  },
+  {
+    "file": "internship-handbook.md",
+    "title": "Internship Handbook",
+    "department": "HR",
+    "owner": "Elena Costa",
+    "last_updated": "2026-05-25",
+    "access_level": "everyone"
+  },
+  {
+    "file": "it-service-catalogue.pdf",
+    "title": "IT Service Catalogue",
+    "department": "IT",
+    "owner": "Hannah Brooks",
+    "last_updated": "2026-02-23",
+    "access_level": "everyone"
+  },
+  {
+    "file": "laptop-and-equipment-policy.md",
+    "title": "Laptop and Equipment Policy",
+    "department": "IT",
+    "owner": "Hannah Brooks",
+    "last_updated": "2026-05-04",
+    "access_level": "everyone"
+  },
+  {
+    "file": "learning-and-development-policy.md",
+    "title": "Learning and Development Policy",
+    "department": "HR",
+    "owner": "Marcus Oyelaran",
+    "last_updated": "2026-02-02",
+    "access_level": "employees"
+  },
+  {
+    "file": "leaving-brightfen.md",
+    "title": "Leaving Brightfen Guide",
+    "department": "HR",
+    "owner": "Marcus Oyelaran",
+    "last_updated": "2026-04-07",
+    "access_level": "everyone"
+  },
+  {
+    "file": "manager-hiring-guide.md",
+    "title": "Manager Hiring Guide",
+    "department": "HR",
+    "owner": "Elena Costa",
+    "last_updated": "2026-06-15",
+    "access_level": "managers"
+  },
+  {
+    "file": "multi-factor-sign-in-guide.md",
+    "title": "Multi-Factor Sign-In Guide",
+    "department": "IT",
+    "owner": "Daniel Okafor",
+    "last_updated": "2026-03-18",
+    "access_level": "everyone"
+  },
+  {
+    "file": "office-attendance-guidelines.md",
+    "title": "Office Attendance Guidelines",
+    "department": "HR",
+    "owner": "Elena Costa",
+    "last_updated": "2026-02-09",
+    "access_level": "everyone"
+  },
+  {
+    "file": "onboarding-checklist.pdf",
+    "title": "New Starter Onboarding Checklist",
+    "department": "HR",
+    "owner": "Elena Costa",
+    "last_updated": "2026-08-03",
+    "access_level": "everyone"
+  },
+  {
+    "file": "parental-leave-policy.md",
+    "title": "Parental Leave Policy",
+    "department": "HR",
+    "owner": "Marcus Oyelaran",
+    "last_updated": "2026-04-20",
+    "access_level": "employees"
+  },
+  {
+    "file": "password-policy.md",
+    "title": "Password Policy",
+    "department": "IT",
+    "owner": "Daniel Okafor",
+    "last_updated": "2026-06-22",
+    "access_level": "everyone"
+  },
+  {
+    "file": "performance-review-guide.md",
+    "title": "Performance Review Guide",
+    "department": "HR",
+    "owner": "Priya Nair",
+    "last_updated": "2026-03-30",
+    "access_level": "employees"
+  },
+  {
+    "file": "remote-work-policy.pdf",
+    "title": "Remote Work Policy",
+    "department": "HR",
+    "owner": "Priya Nair",
+    "last_updated": "2026-07-06",
+    "access_level": "everyone"
+  },
+  {
+    "file": "reporting-a-security-incident.md",
+    "title": "Reporting a Security Incident",
+    "department": "IT",
+    "owner": "Daniel Okafor",
+    "last_updated": "2026-08-17",
+    "access_level": "everyone"
+  },
+  {
+    "file": "salary-bands-2026.pdf",
+    "title": "Salary Bands 2026",
+    "department": "HR",
+    "owner": "Priya Nair",
+    "last_updated": "2026-04-01",
+    "access_level": "managers"
+  },
+  {
+    "file": "security-incident-response-runbook.md",
+    "title": "Security Incident Response Runbook",
+    "department": "IT",
+    "owner": "Daniel Okafor",
+    "last_updated": "2026-05-18",
+    "access_level": "it_only"
+  },
+  {
+    "file": "sick-leave-policy.md",
+    "title": "Sick Leave Policy",
+    "department": "HR",
+    "owner": "Priya Nair",
+    "last_updated": "2026-02-16",
+    "access_level": "everyone"
+  },
+  {
+    "file": "software-request-policy.md",
+    "title": "Software Request Policy",
+    "department": "IT",
+    "owner": "Hannah Brooks",
+    "last_updated": "2026-04-14",
+    "access_level": "employees"
+  },
+  {
+    "file": "time-off-faq.md",
+    "title": "Time Off FAQ",
+    "department": "HR",
+    "owner": "Marcus Oyelaran",
+    "last_updated": "2026-06-02",
+    "access_level": "everyone"
+  },
+  {
+    "file": "vpn-and-network-access.pdf",
+    "title": "VPN and Network Access Guide",
+    "department": "IT",
+    "owner": "Hannah Brooks",
+    "last_updated": "2025-06-09",
+    "access_level": "everyone"
+  }
+]
