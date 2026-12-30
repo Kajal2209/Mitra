@@ -1,6 +1,6 @@
 # Mitra
 
-A private document library that people connect to their own Claude. Mitra runs no AI: it stores, sorts and searches documents, and decides who may see what.
+A private document library that people connect to their own Claude. Mitra runs no AI, apart from optional short answers in Slack: it stores, sorts and searches documents, and decides who may see what.
 
 Live at https://mitra.kajalpaliwal.in
 
@@ -36,7 +36,9 @@ Needs Node.js 22.19 or newer.
 
 While changing the code, use `npm run dev` instead of step 4. It has the same address.
 
-With it running, `npm test` checks accounts, workspaces, libraries, company access, questions, password reset, Claude, ChatGPT and Slack. The Claude tests need the internet, and the Slack ones need `SLACK_SIGNING_SECRET=test-signing-secret` in `.dev.vars`.
+To run the tests, run `npm run build`, then `node tests/server.mjs` in one terminal and `MITRA_URL=http://localhost:3100 npm test` in another. They check accounts, workspaces, libraries, company access, questions, password reset, Claude, ChatGPT and Slack, with their own database and a stand-in for the AI. The Claude tests need the internet.
+
+Running Mitra on your computer needs `npx wrangler login`, because short answers use Cloudflare's AI.
 
 ## Put it online
 
@@ -64,7 +66,7 @@ ChatGPT uses the same address. OpenAI lists custom connections for Business, Ent
 
 ## Slack
 
-`/mitra dental cover` finds those words in the person's own documents, `/mitra list` shows their newest ones, and `/mitra ask ...` sends an employee's question to their admin. It uses no AI, and only the person who typed sees the answer. To switch it on:
+`/mitra how much leave do I get?` looks for an answer in the person's own documents, `/mitra find dental cover` shows the lines with those words, `/mitra list` shows their newest ones, and `/mitra ask ...` sends an employee's question to their admin. Only the person who typed sees the answer. To switch it on:
 
 1. At https://api.slack.com/apps choose Create New App, From a manifest, pick your Slack workspace, and paste `slack/manifest.json`.
 2. Choose Install to Workspace.
@@ -72,6 +74,12 @@ ChatGPT uses the same address. OpenAI lists custom connections for Business, Ent
 4. Each person opens Connections in Mitra, makes a Slack code, and types it in Slack.
 
 This works in the one Slack workspace that created the app. Offering it to others needs Slack's sign-in flow, which isn't built.
+
+### Short answers
+
+Without AI, Slack shows the closest lines. The owner of a personal library, or a workspace admin, can turn on short written answers on the Connections page. `lib/answers.ts` then sends the question, and text that person may open, to `gpt-oss-20b` on Cloudflare Workers AI. Nothing else in Mitra uses AI.
+
+The free plan allows 10,000 neurons a day for the whole account, roughly 190 answers. After that Cloudflare refuses rather than charging, and Slack shows the closest lines. Each person gets 20 answers a day. If answers stop working, check that Cloudflare hasn't retired the model.
 
 ## Who can open a company document
 
@@ -97,6 +105,6 @@ Limits are in `lib/limits.ts`: 10 MB per file and 50 MB or 500 files per library
 - `components/` forms and page layout
 - `lib/auth-options.ts` sign-in rules, `lib/workspace.ts` workspace rules, `lib/documents.ts` library rules, `lib/access.ts` who can open what, `lib/questions.ts` questions and activity
 - `lib/read-file.ts` reads text out of uploads
-- `lib/claude.ts` what Claude and ChatGPT can do, `lib/slack.ts` the Slack command, `app/mcp/` the address it calls, `app/connect/` the approval page
+- `lib/claude.ts` what Claude and ChatGPT can do, `lib/slack.ts` the Slack command, `lib/answers.ts` its short answers, `app/mcp/` the address it calls, `app/connect/` the approval page
 - `migrations/` the database tables
 - `sample_data/` made-up documents for testing uploads

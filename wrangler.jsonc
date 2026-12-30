@@ -24,6 +24,8 @@
   "observability": {
     "enabled": true
   },
+  // Short answers in Slack. Free up to a daily limit, then refused, not charged.
+  "ai": { "binding": "AI", "remote": true },
   "d1_databases": [
     {
       "binding": "DB",

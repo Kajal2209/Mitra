@@ -58,7 +58,7 @@ export async function listDocuments(person: Caller, tag: string, skip: number) {
   return lines.join("\n");
 }
 
-type Passage = { id: string; title: string; page: number | null; heading: string; text: string };
+export type Passage = { id: string; title: string; page: number | null; heading: string; text: string };
 /** The best passages for some words, and documents whose name, note or tags match. Notes what was shown. */
 export async function findPassages(person: Caller, query: string, tag: string, most: number) {
   const { viewer } = await open(person, "searched");
