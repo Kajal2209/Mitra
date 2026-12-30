@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import SmoothScroll from "@/components/SmoothScroll";
 import { currentPerson } from "@/lib/workspace";
 import "./landing.css";
 
@@ -19,6 +20,7 @@ export default async function Landing() {
   if ((await headers()).get("cookie")?.includes("session_token") && (await currentPerson())) redirect("/documents");
   return (
     <div className="land">
+      <SmoothScroll />
       <header>
         <div className="wrap">
           <nav aria-label="Main">
@@ -45,6 +47,17 @@ export default async function Landing() {
         </div>
       </header>
       <main>
+        <section className="scene" aria-label="From a sentence in your file to an answer">
+          <div className="stage">
+            <div className="paper" aria-hidden="true">
+              <div><b>Health insurance policy</b><small>Section 4. Dental care</small><p>This section explains which dental treatment the policy pays for, and what you need to do before you book.</p></div>
+              <div><p>Other treatment needs approval before the appointment. Send the dentist&apos;s estimate with your request, and keep the receipt.</p><p>Emergency treatment abroad is covered in section 7.</p></div>
+            </div>
+            <div className="glow" aria-hidden="true" />
+            <p className="line">Routine check-ups are covered twice a year.</p>
+            <div className="found"><p>So when you ask Claude about dental check-ups, it says</p><b>Yes, twice a year.</b><p>and tells you it came from section 4 of your health insurance policy.</p></div>
+          </div>
+        </section>
         <section id="how"><div className="wrap">
           <h2>Set it up once, then just ask</h2>
           <ol className="steps">
